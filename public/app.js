@@ -552,7 +552,15 @@ async function performSend(payload, opts = {}) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ baseUrl, token, payload }),
     });
-    result = await res.json();
+    const text = await res.text();
+    try {
+      result = JSON.parse(text);
+    } catch {
+      result = {
+        proxyOk: false,
+        proxyError: `Proxy lokal mengembalikan HTTP ${res.status} yang bukan JSON. Jalankan node server.js dari folder api_test, lalu buka http://localhost:4780.`,
+      };
+    }
   } catch (err) {
     result = { proxyOk: false, proxyError: `Tidak bisa menghubungi proxy lokal: ${err.message}` };
   }
@@ -618,7 +626,13 @@ qs('#loadDevices').addEventListener('click', async () => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ baseUrl, token }),
     });
-    result = await res.json();
+    const text = await res.text();
+    try {
+      result = JSON.parse(text);
+    } catch {
+      statusEl.textContent = `Proxy lokal mengembalikan HTTP ${res.status} yang bukan JSON. Jalankan node server.js dari folder api_test, lalu buka http://localhost:4780.`;
+      return;
+    }
   } catch (err) {
     statusEl.textContent = `Tidak bisa menghubungi proxy lokal: ${err.message}`;
     return;
