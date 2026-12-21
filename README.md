@@ -101,8 +101,25 @@ Dengan cara ini, browser hanya berbicara dengan `localhost`, sehingga batasan CO
 api_test/
 ├── server.js          # Server statis + proxy (Node.js)
 ├── package.json       # Informasi proyek
+├── netlify/
+│   └── functions/
+│       └── api.js     # Proxy serverless untuk deployment Netlify
+├── netlify.toml       # Publish dan routing Netlify
 └── public/
     ├── index.html      # UI tester utama
     ├── style.css       # Styling
     └── app.js          # Logic form dinamis, kirim request, & render response
 ```
+
+## 🚀 Deploy ke Netlify
+
+Pastikan Netlify mengimpor branch `main` dari repo `ultraboks/rilink-api-tester`.
+
+`netlify.toml` memakai:
+
+- publish directory: `public`
+- functions directory: `netlify/functions`
+- route `/api/proxy/devices` → function serverless `api/devices`
+- route `/api/proxy/send` → function serverless `api/send`
+
+Setelah push ke `main`, Netlify akan membuat deployment baru. Jika deploy sebelumnya masih menunggu, buka Netlify Dashboard → **Deploys** → **Trigger deploy** → **Deploy site**.

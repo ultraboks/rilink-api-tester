@@ -1,8 +1,13 @@
 [build]
   functions = "netlify/functions"
-  publish = "public" # atau folder file HTML jika ada frontend statis
+  publish = "public"
 
 [[redirects]]
-  from = "/*"
-  to = "/.netlify/functions/api/:splat"
+  from = "/api/proxy/devices"
+  to = "/.netlify/functions/api/devices"
+  status = 200
+
+[[redirects]]
+  from = "/api/proxy/send"
+  to = "/.netlify/functions/api/send"
   status = 200
