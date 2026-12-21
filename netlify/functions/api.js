@@ -58,7 +58,8 @@ async function proxyUpstream(method, baseUrl, token, path, payload) {
       && typeof body === 'object'
       && body?.success === true
       && typeof body?.message_id === 'string'
-      && body.message_id.length > 0;
+      && body.message_id.length > 0
+      && body.interactive_fallback !== true;
 
     return json(200, {
       proxyOk: true,

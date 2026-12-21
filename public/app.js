@@ -480,10 +480,13 @@ function renderResponse(result, payload, token) {
   }
 
   const cls = statusClass(result.httpStatus);
+  const deliveryMode = result.body?.delivery_mode;
   const deliveryLabel = result.requestUrl?.endsWith('/api/v1/messages/send')
-    ? (result.deliveryConfirmed
-      ? '<span class="status-badge status-2xx">Pesan dikonfirmasi terkirim</span>'
-      : '<span class="status-badge status-err">Pengiriman belum dikonfirmasi</span>')
+    ? (deliveryMode === 'fallback'
+      ? '<span class="status-badge status-err">Pesan dikirim sebagai fallback teks, bukan interaktif</span>'
+      : result.deliveryConfirmed
+        ? '<span class="status-badge status-2xx">Pesan dikonfirmasi terkirim</span>'
+        : '<span class="status-badge status-err">Pengiriman belum dikonfirmasi</span>')
     : '';
 
   meta.innerHTML = `
