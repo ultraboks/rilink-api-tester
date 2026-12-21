@@ -52,6 +52,14 @@ async function proxyUpstream(method, baseUrl, token, path, payload) {
       // Keep the raw response for troubleshooting non-JSON upstream errors.
     }
 
+    const deliveryConfirmed = method === 'POST'
+      && path === '/api/v1/messages/send'
+      && upstream.ok
+      && typeof body === 'object'
+      && body?.success === true
+      && typeof body?.message_id === 'string'
+      && body.message_id.length > 0;
+
     return json(200, {
       proxyOk: true,
       requestUrl: targetUrl,
@@ -60,6 +68,7 @@ async function proxyUpstream(method, baseUrl, token, path, payload) {
       durationMs: Date.now() - startedAt,
       body,
       isJson: typeof body === 'object',
+      deliveryConfirmed,
     });
   } catch (error) {
     return json(200, {

@@ -1,6 +1,6 @@
 // Rilink Developer API Tester — frontend logic.
-// Talks only to the local Node proxy (/api/proxy/send), which forwards to
-// the real Rilink Developer API (POST /api/v1/messages/send).
+// Talks to the same-origin proxy (/api/proxy/send), which forwards to
+// the Rilink Developer API (POST /api/v1/messages/send).
 
 const qs = (sel, root = document) => root.querySelector(sel);
 const qsa = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -480,8 +480,15 @@ function renderResponse(result, payload, token) {
   }
 
   const cls = statusClass(result.httpStatus);
+  const deliveryLabel = result.requestUrl?.endsWith('/api/v1/messages/send')
+    ? (result.deliveryConfirmed
+      ? '<span class="status-badge status-2xx">Pesan dikonfirmasi terkirim</span>'
+      : '<span class="status-badge status-err">Pengiriman belum dikonfirmasi</span>')
+    : '';
+
   meta.innerHTML = `
     <span class="status-badge ${cls}">${result.httpStatus} ${result.httpStatusText || ''}</span>
+    ${deliveryLabel}
     <span>${result.durationMs} ms</span>
     <span class="hint">${result.requestUrl}</span>
   `;
